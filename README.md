@@ -25,13 +25,24 @@ Blueprint optimasi performa, aksesibilitas, SEO, dan privasi data untuk website 
 
 ## Bukti Audit Lighthouse
 
-| Pre-Test Desktop | Pre-Test Mobile |
-|---|---|
-| ![Hasil Audit Pre-Test Halaman Utama Desktop](docs/assets/lighthouse/pretest-home-desktop.png) | ![Hasil Audit Pre-Test Halaman Utama Mobile](docs/assets/lighthouse/pretest-home-mobile.png) |
-
-| Post-Test Desktop | Post-Test Mobile |
-|---|---|
-| ![Hasil Audit Post-Test Halaman Utama Desktop](docs/assets/lighthouse/posttest-home-desktop.png) | ![Hasil Audit Post-Test Halaman Utama Mobile](docs/assets/lighthouse/posttest-home-mobile.png) |
+<table>
+  <tr>
+    <th width="50%">Pre-Test Desktop</th>
+    <th width="50%">Pre-Test Mobile</th>
+  </tr>
+  <tr>
+    <td><img width="100%" src="docs/assets/lighthouse/pretest-home-desktop.png" alt="Hasil Audit Pre-Test Halaman Utama Desktop"></td>
+    <td><img width="100%" src="docs/assets/lighthouse/pretest-home-mobile.png" alt="Hasil Audit Pre-Test Halaman Utama Mobile"></td>
+  </tr>
+  <tr>
+    <th width="50%">Post-Test Desktop</th>
+    <th width="50%">Post-Test Mobile</th>
+  </tr>
+  <tr>
+    <td><img width="100%" src="docs/assets/lighthouse/posttest-home-desktop.png" alt="Hasil Audit Post-Test Halaman Utama Desktop"></td>
+    <td><img width="100%" src="docs/assets/lighthouse/posttest-home-mobile.png" alt="Hasil Audit Post-Test Halaman Utama Mobile"></td>
+  </tr>
+</table>
 
 ## Ruang Lingkup Blueprint
 
