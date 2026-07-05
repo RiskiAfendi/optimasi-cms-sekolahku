@@ -25,22 +25,24 @@ Blueprint optimasi performa, aksesibilitas, SEO, dan privasi data untuk website 
 
 ## Bukti Audit Lighthouse
 
+Klik gambar untuk membuka file asli di browser. Untuk hasil paling tajam, gunakan screenshot Lighthouse asli dengan lebar minimal 1200 px.
+
 <table>
   <tr>
     <th width="50%">Pre-Test Desktop</th>
     <th width="50%">Pre-Test Mobile</th>
   </tr>
   <tr>
-    <td><img width="100%" src="docs/assets/lighthouse/pretest-home-desktop.png" alt="Hasil Audit Pre-Test Halaman Utama Desktop"></td>
-    <td><img width="100%" src="docs/assets/lighthouse/pretest-home-mobile.png" alt="Hasil Audit Pre-Test Halaman Utama Mobile"></td>
+    <td><a href="https://raw.githubusercontent.com/RiskiAfendi/optimasi-cms-sekolahku/main/docs/assets/lighthouse/pretest-home-desktop.png"><img width="100%" src="docs/assets/lighthouse/pretest-home-desktop.png" alt="Hasil Audit Pre-Test Halaman Utama Desktop"></a></td>
+    <td><a href="https://raw.githubusercontent.com/RiskiAfendi/optimasi-cms-sekolahku/main/docs/assets/lighthouse/pretest-home-mobile.png"><img width="100%" src="docs/assets/lighthouse/pretest-home-mobile.png" alt="Hasil Audit Pre-Test Halaman Utama Mobile"></a></td>
   </tr>
   <tr>
     <th width="50%">Post-Test Desktop</th>
     <th width="50%">Post-Test Mobile</th>
   </tr>
   <tr>
-    <td><img width="100%" src="docs/assets/lighthouse/posttest-home-desktop.png" alt="Hasil Audit Post-Test Halaman Utama Desktop"></td>
-    <td><img width="100%" src="docs/assets/lighthouse/posttest-home-mobile.png" alt="Hasil Audit Post-Test Halaman Utama Mobile"></td>
+    <td><a href="https://raw.githubusercontent.com/RiskiAfendi/optimasi-cms-sekolahku/main/docs/assets/lighthouse/posttest-home-desktop.png"><img width="100%" src="docs/assets/lighthouse/posttest-home-desktop.png" alt="Hasil Audit Post-Test Halaman Utama Desktop"></a></td>
+    <td><a href="https://raw.githubusercontent.com/RiskiAfendi/optimasi-cms-sekolahku/main/docs/assets/lighthouse/posttest-home-mobile.png"><img width="100%" src="docs/assets/lighthouse/posttest-home-mobile.png" alt="Hasil Audit Post-Test Halaman Utama Mobile"></a></td>
   </tr>
 </table>
 
