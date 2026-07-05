@@ -1,0 +1,92 @@
+<?php defined('BASEPATH') OR exit('No direct script access allowed'); ?>
+<script type="text/javascript">
+	var page = 1;
+	var total_page = "<?= $total_page; ?>";
+	console.log(total_page);
+	$(document).ready(function () {
+		if (parseInt(total_page) == page || parseInt(total_page) == 0) {
+			$('.more-files').remove();
+		}
+	});
+	function get_files() {
+		page++;
+		var data = {
+			page_number: page,
+			slug: '<?= $this->uri->segment(2) ?>'
+		};
+		if (page <= parseInt(total_page)) {
+			_H.Loading(true);
+			$.post(_BASE_URL + 'public/download/get_files', data, function (response) {
+				_H.Loading(false);
+				var res = _H.StrToObject(response);
+				var rows = res.rows;
+				var str = '';
+				var no = parseInt($('.number:last').text()) + 1;
+				for (var z in rows) {
+					var row = rows[z];
+					str += '<tr>';
+					str += '<td class="number">' + no + '</td>';
+					str += '<td>' + row.file_title + '</td>';
+					str += '<td>' + (_H.FormatBytes(row.file_size * 1024)) + '</td>';
+					str += '<td>' + row.file_ext + '</td>';
+					str += '<td>' + row.file_counter + '</td>';
+					str += '<td>';
+					//str += '<a href="' + _BASE_URL + 'public/download/force_download/' + row.id + '"><i class="fa fa-download"></i></a>';
+					// aria-label yang dinamis berdasarkan judul file
+					str += '<a href="' + _BASE_URL + 'public/download/force_download/' + row.id + '" aria-label="Download file ' + row.file_title + '"><i class="fa fa-download" aria-hidden="true"></i></a>';
+					str += '</tr>';
+					no++;
+				}
+				var elementId = $("tbody > tr:last");
+				$(str).insertAfter(elementId);
+				if (page == parseInt(total_page)) $('.more-files').remove();
+			});
+		}
+	}
+</script>
+<div class="col-lg-12 col-md-12 col-sm-12 ">
+	<h5 class="page-title mb-3"><?= strtoupper($page_title) ?></h5>
+	<div class="card rounded-0 border border-secondary mb-3">
+		<div class="card-body p-2 mb-0">
+			<table class="table table-striped table-bordered mb-0">
+				<!--Penambahan scope pada th untuk aksesibilitas-->
+				<thead>
+					<tr>
+						<th scope="col" width="40px">NO</th>
+						<th scope="col">NAMA FILE</th>
+						<th scope="col">UKURAN</th>
+						<th scope="col">TIPE</th>
+						<th scope="col">DIUNDUH</th>
+						<th scope="col" width="40px" class="text-center">
+							<i class="fa fa-download" aria-hidden="true"></i>
+						</th>
+					</tr>
+				</thead>
+				<!--End Penambahan scope pada th untuk aksesibilitas-->>
+				<tbody>
+					<?php $no = 1;
+					foreach ($query->result() as $row) { ?>
+						<tr>
+							<td class="number"><?= $no ?></td>
+							<td><?= $row->file_title ?></td>
+							<td><?= filesize_formatted($row->file_size * 1024) ?></td>
+							<td><?= $row->file_ext ?></td>
+							<td><?= $row->file_counter ?> Kali</td>
+							<!--Penambahan Aria Label-->
+							<td class="text-center">
+								<a href="<?= site_url('public/download/force_download/' . $row->id) ?>"
+									aria-label="Download file <?= $row->file_title ?>">
+								<i class="fa fa-download" aria-hidden="true"></i></a>
+							</td>
+						</tr>
+						<?php $no++;
+					} ?>
+				</tbody>
+			</table>
+		</div>
+	</div>
+	<div class="justify-content-between align-items-center float-right mb-3 w-100 more-files">
+		<button type="button" onclick="get_files()" class="btn action-button rounded-0 float-right"><i
+				class="fa fa-refresh"></i> File Lainnya</button>
+	</div>
+</div>

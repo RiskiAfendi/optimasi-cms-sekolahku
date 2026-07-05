@@ -1,0 +1,33 @@
+# Local/system files
+.DS_Store
+Thumbs.db
+desktop.ini
+.env
+.env.*
+
+# GitHub blueprint safety rules
+*.sql
+*.sqlite
+*.sqlite3
+*.bak
+*.zip
+*.rar
+*.7z
+*[Oo][Ll][Dd]*
+
+# CMS runtime data that must not be published
+application/logs/*
+!application/logs/index.html
+application/cache/*
+!application/cache/index.html
+media_library/
+
+# Local server and tunnel artifacts
+.vscode/
+.idea/
+*.log
+*.tmp
+*.temp
+
+# Keep full thesis export out of the public blueprint repo
+docs/SKRIPSI.md

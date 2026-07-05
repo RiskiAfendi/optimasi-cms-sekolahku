@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Dashboard interaktif hasil optimasi Lighthouse CMS Sekolahku.">
+  <title>Dashboard Optimasi CMS Sekolahku</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172033;
+      --muted: #5c667a;
+      --line: #dbe2ef;
+      --panel: #ffffff;
+      --soft: #f5f7fb;
+      --brand: #0f6fc7;
+      --accent: #0f9f6e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--soft);
+      line-height: 1.5;
+    }
+
+    header {
+      background: linear-gradient(135deg, #ffffff 0%, #e8f3ff 55%, #effaf5 100%);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .hero {
+      padding: 48px 0 36px;
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--brand);
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 13px;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 780px;
+      font-size: clamp(32px, 5vw, 56px);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      max-width: 760px;
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .stat {
+      background: rgba(255, 255, 255, .82);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      min-height: 112px;
+    }
+
+    .stat span {
+      display: block;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .stat strong {
+      display: block;
+      margin-top: 8px;
+      font-size: 30px;
+      line-height: 1.1;
+    }
+
+    main {
+      padding: 28px 0 52px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 22px;
+      min-width: 0;
+    }
+
+    .panel h2 {
+      margin: 0 0 4px;
+      font-size: 22px;
+      letter-spacing: 0;
+    }
+
+    .panel p {
+      margin: 0 0 18px;
+      color: var(--muted);
+    }
+
+    .chart-box {
+      position: relative;
+      height: 360px;
+      width: 100%;
+    }
+
+    .table-panel {
+      margin-top: 18px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    th,
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      font-size: 14px;
+    }
+
+    th {
+      color: #334155;
+      background: #f8fafc;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .delta {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    footer {
+      padding: 26px 0 34px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      background: #fff;
+    }
+
+    footer a {
+      color: var(--brand);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    @media (max-width: 760px) {
+      .hero {
+        padding-top: 34px;
+      }
+
+      .stats,
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .chart-box {
+        height: 320px;
+      }
+
+      th,
+      td {
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap hero">
+      <p class="eyebrow">Google Lighthouse Optimization Blueprint</p>
+      <h1>Dashboard Optimasi CMS Sekolahku</h1>
+      <p class="lead">
+        Visualisasi interaktif peningkatan skor audit sebelum dan sesudah optimasi pada studi kasus website SMAN 4 Bengkalis.
+      </p>
+
+      <section class="stats" aria-label="Ringkasan hasil utama">
+        <div class="stat">
+          <span>Mobile Performance</span>
+          <strong>78,7 -> 98,1</strong>
+        </div>
+        <div class="stat">
+          <span>Mobile Accessibility</span>
+          <strong>78,6 -> 98,3</strong>
+        </div>
+        <div class="stat">
+          <span>SEO Setelah Optimasi</span>
+          <strong>100</strong>
+        </div>
+      </section>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="grid" aria-label="Grafik perbandingan skor">
+      <article class="panel">
+        <h2>Grafik Perbandingan Desktop</h2>
+        <p>Rata-rata skor audit Lighthouse pada mode desktop.</p>
+        <div class="chart-box">
+          <canvas id="desktopChart" aria-label="Grafik perbandingan skor desktop" role="img"></canvas>
+        </div>
+      </article>
+
+      <article class="panel">
+        <h2>Grafik Perbandingan Mobile</h2>
+        <p>Rata-rata skor audit Lighthouse pada mode mobile.</p>
+        <div class="chart-box">
+          <canvas id="mobileChart" aria-label="Grafik perbandingan skor mobile" role="img"></canvas>
+        </div>
+      </article>
+    </section>
+
+    <section class="panel table-panel">
+      <h2>Ringkasan Angka</h2>
+      <p>Data ini mengikuti tabel perbandingan rata-rata skor pada naskah penelitian.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Mode</th>
+            <th>Aspek</th>
+            <th>Pre-Test</th>
+            <th>Post-Test</th>
+            <th>Kenaikan</th>
+          </tr>
+        </thead>
+        <tbody id="scoreRows"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>Repository: </span>
+      <a href="https://github.com/RiskiAfendi/optimasi-cms-sekolahku">RiskiAfendi/optimasi-cms-sekolahku</a>
+    </div>
+  </footer>
+
+  <script>
+    const labels = ["Performance", "Accessibility", "Best Practices", "SEO"];
+    const desktop = {
+      mode: "Desktop",
+      pre: [89.8, 78.1, 87.2, 85.3],
+      post: [99.0, 98.3, 96.8, 100.0]
+    };
+    const mobile = {
+      mode: "Mobile",
+      pre: [78.7, 78.6, 86.4, 85.5],
+      post: [98.1, 98.3, 92.8, 100.0]
+    };
+
+    function makeChart(canvasId, data, title) {
+      const ctx = document.getElementById(canvasId);
+      return new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels,
+          datasets: [
+            {
+              label: "Pre-Test",
+              data: data.pre,
+              backgroundColor: "rgba(239, 68, 68, 0.82)",
+              borderRadius: 6
+            },
+            {
+              label: "Post-Test",
+              data: data.post,
+              backgroundColor: "rgba(15, 159, 110, 0.86)",
+              borderRadius: 6
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            title: {
+              display: true,
+              text: title,
+              color: "#172033",
+              font: { size: 16, weight: "700" }
+            },
+            legend: {
+              labels: {
+                color: "#334155",
+                boxWidth: 14,
+                boxHeight: 14
+              }
+            },
+            tooltip: {
+              callbacks: {
+                afterBody(items) {
+                  const index = items[0].dataIndex;
+                  const diff = data.post[index] - data.pre[index];
+                  return "Kenaikan: +" + diff.toFixed(1);
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: "#334155" }
+            },
+            y: {
+              min: 0,
+              max: 100,
+              ticks: { color: "#334155" },
+              grid: { color: "#e2e8f0" }
+            }
+          }
+        }
+      });
+    }
+
+    function renderRows() {
+      const rows = [];
+      [desktop, mobile].forEach((group) => {
+        labels.forEach((label, index) => {
+          const diff = group.post[index] - group.pre[index];
+          rows.push(
+            "<tr>" +
+              "<td>" + group.mode + "</td>" +
+              "<td>" + label + "</td>" +
+              "<td>" + group.pre[index].toFixed(1) + "</td>" +
+              "<td>" + group.post[index].toFixed(1) + "</td>" +
+              "<td class=\"delta\">+" + diff.toFixed(1) + "</td>" +
+            "</tr>"
+          );
+        });
+      });
+      document.getElementById("scoreRows").innerHTML = rows.join("");
+    }
+
+    makeChart("desktopChart", desktop, "Pre-Test vs Post-Test Desktop");
+    makeChart("mobileChart", mobile, "Pre-Test vs Post-Test Mobile");
+    renderRows();
+  </script>
+</body>
+</html>
