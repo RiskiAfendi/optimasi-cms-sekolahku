@@ -30,13 +30,15 @@ function get_employees() {
 				//str += '<img src="' + row.photo + '" class="card-img rounded-0 img-fluid p-2">';
 				//Code AJAX baru untuk format webp
 					var img = row.photo;
-					var webp = img.replace(/\.(jpg|jpeg|png)$/i, '.webp');
-					str += '<picture>';
-					str += '<source srcset="' + webp + '" type="image/webp">';
+					var webp = row.photo_webp || '';
+					if (webp) {
+						str += '<picture>';
+						str += '<source srcset="' + webp + '" type="image/webp">';
+					}
 					str += '<img src="' + img + '" class="card-img rounded-0 img-fluid p-2" '
 						+ 'alt="Foto pegawai ' + row.full_name.replace(/"/g, '&quot;') + '" '
 						+ 'loading="lazy" decoding="async">';
-					str += '</picture>';
+					if (webp) str += '</picture>';
 					//End Code AJAX baru untuk format webp
 				str += '</div>';
 				str += '<div class="col-md-8">';
@@ -76,20 +78,12 @@ function get_employees() {
 				<div class="card h-100 border border-secondary rounded-0">
 					<div class="row">
 						<div class="col-md-4">
-							<?php
-							$photo = 'no-image.png';
-							if ($row->photo && file_exists($_SERVER['DOCUMENT_ROOT'] . '/media_library/employees/'.$row->photo)) {
-								$photo = $row->photo;
-							}
-							//Penambahan alt, lazy, async
-							echo '<img 
-    							src="' . base_url('media_library/employees/'.$photo) . '" 
-    							class="card-img rounded-0 img-fluid p-2"
-    							alt="Foto pegawai ' . htmlspecialchars($row->full_name, ENT_QUOTES) . '"
-    							loading="lazy"
-    							decoding="async">';
-							//End Penambahan alt, lazy, async
-							?>
+							<?= responsive_image_tag(
+								'media_library/employees/'.$row->photo,
+								'Foto pegawai '.$row->full_name,
+								array('class' => 'card-img rounded-0 img-fluid p-2', 'loading' => 'lazy', 'decoding' => 'async'),
+								'media_library/employees/no-image.png'
+							) ?>
 						</div>
 						<div class="col-md-8">
 							<div class="card-body pt-2 pb-2">

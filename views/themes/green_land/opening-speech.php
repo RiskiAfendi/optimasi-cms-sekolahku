@@ -2,23 +2,13 @@
 <div class="col-lg-8 col-md-8 col-sm-12 ">
 	<h5 class="page-title mb-3">SAMBUTAN <?= strtoupper(__session('_headmaster')) ?></h5>
 	<div class="card rounded-0 border border-secondary mb-3">
-		<!--Penambahan Lazy Load & Auto Alt-->
+		<!-- Optimasi gambar isi editor: WebP terverifikasi + fallback asli -->
 		<div class="card-body pb-0 pt-0">
 			<div class="card-text">
-				<?php
-				$speech = get_opening_speech();
-
-				// 1. Inject Lazy Load ke semua gambar di sambutan
-				$speech = str_replace('<img ', '<img loading="lazy" decoding="async" ', $speech);
-
-				// 2. Inject Alt Text default jika kosong (Penting untuk Accessibility)
-				$speech = preg_replace('/(<img\s(?![^>]*\balt=)[^>]*?)(\/?>)/i', '$1 alt="Sambutan Kepala Sekolah" $2', $speech);
-
-				echo $speech;
-				?>
+				<?= content_image_markup(get_opening_speech(), 'Sambutan Kepala Sekolah') ?>
 			</div>
 		</div>
-		<!--End Penambahan Lazy Load & Auto Alt-->
+		<!-- End optimasi gambar isi editor -->
 	</div>
 	<!-- Get Random Posts -->
 	<?php $query = get_random_posts(5);

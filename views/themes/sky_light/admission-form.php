@@ -284,7 +284,7 @@
 					<label for="country" class="col-sm-4 control-label">Photo</label>
 					<div class="col-sm-8">
 						<input type="file" id="photo" name="photo">
-						<small class="form-text text-muted">Foto harus JPG dan ukuran file maksimal 1 Mb</small>
+						<small class="form-text text-muted">Format foto: WebP, JPG/JPEG, PNG, atau GIF; ukuran maksimal 1 MB</small>
 					</div>
 				</div>
 
