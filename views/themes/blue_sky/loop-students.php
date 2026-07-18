@@ -103,17 +103,19 @@
                             str += '<div class="col-md-4">';
                             
                             // [OPTIMASI GAMBAR] WebP + Width/Height
-                            var img = row.photo;
-                            var webp = (img) ? img.replace(/\.(jpg|jpeg|png)$/i, '.webp') : '';
-                            
-                            str += '<picture>';
-                            str += '<source srcset="' + webp + '" type="image/webp">';
+							var img = row.photo;
+							var webp = row.photo_webp || '';
+
+							if (webp) {
+								str += '<picture>';
+								str += '<source srcset="' + webp + '" type="image/webp">';
+							}
                             str += '<img src="' + img + '" ';
                             str += 'class="card-img rounded-0 img-fluid p-2" ';
                             str += 'width="200" height="267" ';
                             str += 'alt="Foto siswa ' + fullName + '" ';
                             str += 'loading="lazy" decoding="async">';
-                            str += '</picture>';
+							if (webp) str += '</picture>';
                             
                             str += '</div>';
                             str += '<div class="col-md-8">';

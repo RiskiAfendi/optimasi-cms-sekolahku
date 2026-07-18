@@ -8,14 +8,11 @@
 				<div class="row">
 					<!--Code baru untuk format webp-->
 					<div class="col-md-5 post-thumb">
-					<picture>
-						<source
-							srcset="<?= base_url('media_library/posts/medium/' . pathinfo($row->post_image, PATHINFO_FILENAME) . '.webp') ?>"
-							type="image/webp">
-
-						<img src="<?= base_url('media_library/posts/medium/' . $row->post_image) ?>" class="card-img rounded-0"
-							alt="<?= htmlspecialchars($row->post_title, ENT_QUOTES) ?>" loading="lazy" decoding="async">
-					</picture>
+					<?= responsive_image_tag(
+						'media_library/posts/medium/'.$row->post_image,
+						$row->post_title,
+						array('class' => 'card-img rounded-0', 'width' => 400, 'height' => 250, 'loading' => 'lazy', 'decoding' => 'async')
+					) ?>
 					</div>
 					<!--End Code baru untuk format webp-->
 					<!-- penambahan Label pada Tombol Baca Artikel-->
@@ -45,15 +42,11 @@
 					<div class="card h-100 shadow-sm border border-secondary rounded-0">
 						<!--Penambahan alt,lazyload, dan async pada gambar-->
 						<!--Code baru untuk format webp-->						
-						<picture>
-							<source
-								srcset="<?= base_url('media_library/albums/' . pathinfo($row->album_cover, PATHINFO_FILENAME) . '.webp') ?>"
-								type="image/webp">
-
-							<img src="<?= base_url('media_library/albums/' . $row->album_cover) ?>"
-								class="card-img rounded-0 img-fluid p-2"
-								alt="<?= htmlspecialchars($row->album_title, ENT_QUOTES) ?>" loading="lazy" decoding="async">
-						</picture>						
+						<?= responsive_image_tag(
+							'media_library/albums/'.$row->album_cover,
+							$row->album_title,
+							array('class' => 'card-img rounded-0 img-fluid p-2', 'width' => 400, 'height' => 250, 'loading' => 'lazy', 'decoding' => 'async')
+						) ?>
 						<!--End Code baru untuk format webp-->
 						<div class="card-body pb-2">
 							<h5 class="card-title"><?=$row->album_title?></h5>

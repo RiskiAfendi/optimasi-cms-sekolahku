@@ -56,17 +56,18 @@ class Student_directory extends Public_Controller {
 				$query = $this->m_class_group_students->get_students($academic_year_id, $class_group_id);
 				$rows = [];
 				foreach($query->result() as $row) {
-					$photo = 'no-image.png';
-					if ($row->photo && file_exists($_SERVER['DOCUMENT_ROOT'] . '/media_library/students/'.$row->photo)) {
-						$photo = $row->photo;
-					}
+					$photo = image_source_set(
+						'media_library/students/'.$row->photo,
+						'media_library/students/no-image.png'
+					);
 					$rows[] = [
 						// 'identity_number' => $row->identity_number, // NIS sengaja tidak dikirim ke client (privasi data siswa)
 						'full_name' => $row->full_name,
 						'gender' => $row->gender,
 						'birth_place' => $row->birth_place,
 						'birth_date' => indo_date($row->birth_date),
-						'photo' => base_url('media_library/students/'.$photo)
+						'photo' => $photo['original_url'],
+						'photo_webp' => $photo['has_distinct_webp'] ? $photo['webp_url'] : NULL
 					];
 				}
 				$this->vars['rows'] = $rows;

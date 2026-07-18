@@ -39,11 +39,8 @@
 	<meta itemprop="name" content="<?= __session('school_name'); ?>" />
 	<meta itemprop="description" content="<?= __session('meta_description'); ?>" />
 
-	<?php
-	$logo = __session('logo');
-	$logo_webp = preg_replace('/\.(jpe?g|png)$/i', '.webp', $logo);
-	?>
-	<meta itemprop="image" content="<?= base_url('media_library/images/' . $logo_webp); ?>" />
+	<?php $logo_image = image_source_set('media_library/images/' . __session('logo')); ?>
+	<meta itemprop="image" content="<?= htmlspecialchars($logo_image['preferred_url'], ENT_QUOTES, 'UTF-8') ?>" />
 
 	<meta name="csrf-token" content="<?= __session('csrf_token') ?>">
 	<?php if (isset($post_type) && $post_type == 'post') { ?>
@@ -52,19 +49,13 @@
 		<meta property="og:title" content="<?= $query->post_title ?>" />
 		<meta property="og:description" content="<?= word_limiter(strip_tags($query->post_content), 30)
 			?>" />
-		<?php
-		$post_img = $query->post_image;
-		$post_img_webp = preg_replace('/\.(jpe?g|png)$/i', '.webp', $post_img);
-		?>
-		<meta property="og:image" content="<?= base_url('media_library/posts/large/' . $post_img_webp) ?>" />
+		<?php $post_image = image_source_set('media_library/posts/large/' . $query->post_image); ?>
+		<meta property="og:image" content="<?= htmlspecialchars($post_image['preferred_url'], ENT_QUOTES, 'UTF-8') ?>" />
 
 	<?php } ?>
 
-	<?php
-	$favicon = __session('favicon');
-	$favicon_webp = preg_replace('/\.(jpe?g|png)$/i', '.webp', $favicon);
-	?>
-	<link rel="icon" type="image/webp" href="<?= base_url('media_library/images/' . $favicon_webp); ?>">
+	<?php $favicon_image = image_source_set('media_library/images/' . __session('favicon')); ?>
+	<link rel="icon"<?= $favicon_image['preferred_mime'] ? ' type="' . htmlspecialchars($favicon_image['preferred_mime'], ENT_QUOTES, 'UTF-8') . '"' : '' ?> href="<?= htmlspecialchars($favicon_image['preferred_url'], ENT_QUOTES, 'UTF-8') ?>">
 
 	<link rel="alternate" type="application/rss+xml" title="<?= __session('school_name'); ?> Feed"
 		href="<?= base_url('feed') ?>" />
@@ -105,17 +96,17 @@
 						<div class="top-header">
 							<!--Penambahan alt, lazyload, dan async pada gambar-->
 							<!--Penambahan code baru untuk format webp-->
-							<?php
-							$logo = __session('logo');
-							$logo_webp = preg_replace('/\.(jpe?g|png)$/i', '.webp', $logo);
-							?>
-							<picture>
-								<source srcset="<?= base_url('media_library/images/' . $logo_webp) ?>"
-									type="image/webp">
-								<img src="<?= base_url('media_library/images/' . $logo) ?>" width="70" height="70"
-									class="mt-2 mr-4 mb-3" alt="Logo <?= __session('school_name') ?>" loading="lazy"
-									decoding="async">
-							</picture>
+							<?= responsive_image_tag(
+								'media_library/images/' . __session('logo'),
+								'Logo ' . __session('school_name'),
+								array(
+									'width' => 70,
+									'class' => 'mt-2 mr-4 mb-3',
+									'style' => 'width:70px;height:auto',
+									'loading' => 'lazy',
+									'decoding' => 'async'
+								)
+							) ?>
 							<!--End Code baru untuk format webp-->
 							<ul class="list-unstyled top-left">
 								<li>
@@ -198,20 +189,23 @@
 							<?php $idx = 0;
 							foreach ($query->result() as $row) {
 								$is_first = ($idx == 0);
-								$img_src = base_url('media_library/image_sliders/' . $row->image);
-								// Pastikan caption/alt aman untuk atribut HTML:									
-								$alt_text = htmlspecialchars($row->caption ?? 'Slider image', ENT_QUOTES);
+								$img_relative = 'media_library/image_sliders/' . $row->image;
+								$alt_text = $row->caption ?? 'Slider image';
 								?>
 								<div class="carousel-item <?= $is_first ? 'active' : '' ?>">
 									<!--code baru untuk optimasi gambar-->
-									<picture>
-										<source srcset="<?= preg_replace('/\.(jpe?g|png)$/i', '.webp', $img_src) ?>"
-											type="image/webp">
-										<img src="<?= $img_src ?>" 
-											class="img-fluid w-100 main-slider-img" 
-											width="1920" height="600"
-											alt="<?= $alt_text ?>" <?= $is_first ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"' ?> decoding="async">
-									</picture>
+									<?= responsive_image_tag(
+										$img_relative,
+										$alt_text,
+										array(
+											'class' => 'img-fluid w-100 main-slider-img',
+											'width' => 1920,
+											'height' => 600,
+											'loading' => $is_first ? 'eager' : 'lazy',
+											'fetchpriority' => $is_first ? 'high' : null,
+											'decoding' => 'async'
+										)
+									) ?>
 									<!--end code baru-->
 									<?php if (!empty($row->caption)): ?>
 										<div class="carousel-caption d-none d-md-block">

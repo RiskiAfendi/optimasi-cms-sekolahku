@@ -25,17 +25,19 @@
 					str += '<div class="card h-100 shadow border border-secondary rounded-0">';
 					//<!--Penambahan alt,lazyload, dan async pada gambar-->		
 					//<!--Code AJAX baru untuk format webp-->	
-					var img = row.album_cover;
-					var webp = img.replace(/\.(jpg|jpeg|png)$/i, '.webp');
-					str += '<picture>';
-					str += '<source srcset="' + _BASE_URL + 'media_library/albums/' + webp + '" type="image/webp">';
+					var img = row.album_cover_url || (_BASE_URL + 'media_library/albums/' + row.album_cover);
+					var webp = row.album_cover_webp_url || '';
+					if (webp) {
+						str += '<picture>';
+						str += '<source srcset="' + webp + '" type="image/webp">';
+					}
 					str += '<img '
-						+ 'src="' + _BASE_URL + 'media_library/albums/' + img + '" '
+						+ 'src="' + img + '" '
 						+ 'class="card-img-top rounded-0" '
 						+ 'width="600" height="400" '
 						+ 'alt="' + row.album_title.replace(/"/g, '&quot;') + '" '
 						+ 'loading="lazy" decoding="async">';
-					str += '</picture>';
+					if (webp) str += '</picture>';
 					//<!--End Code AJAX baru untuk format webp-->
 					str += '<div class="card-body">';
 					str += '<h5 class="card-title">' + row.album_title + '</h5>';
@@ -62,15 +64,17 @@
 				<div class="card h-100 shadow border border-secondary rounded-0">
 					<!--Penambahan alt,lazyload, dan async pada gambar-->
 					<!--Code baru untuk format webp-->
-					<?php
-					$img = $row->album_cover;
-					$webp = preg_replace('/\.(jpg|jpeg|png)$/i', '.webp', $img);
-					?>
-					<picture>
-						<source srcset="<?= base_url('media_library/albums/' . $webp) ?>" type="image/webp">
-						<img src="<?= base_url('media_library/albums/' . $img) ?>" class="card-img rounded-0 img-fluid p-2" width="600" height="400"
-							alt="<?= htmlspecialchars($row->album_title, ENT_QUOTES) ?>" loading="lazy" decoding="async">
-					</picture>
+					<?= responsive_image_tag(
+						'media_library/albums/' . $row->album_cover,
+						$row->album_title,
+						array(
+							'class' => 'card-img rounded-0 img-fluid p-2',
+							'width' => 600,
+							'height' => 400,
+							'loading' => 'lazy',
+							'decoding' => 'async'
+						)
+					) ?>
 
 					<div class="card-body pb-2">
 						<h5 class="card-title"><?= $row->album_title ?></h5>

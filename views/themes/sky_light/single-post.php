@@ -44,36 +44,27 @@
 <div class="col-lg-8 col-md-8 col-sm-12 ">
 	<div class="card rounded-0 border border-secondary mb-3">
 		<!--Code baru Gambar Utama-->
-		<?php if ($post_type == 'post' && file_exists('./media_library/posts/large/' . $query->post_image)) {
-			$img_src = base_url('media_library/posts/large/' . $query->post_image);
-			$img_webp = preg_replace('/\.(jpe?g|png)$/i', '.webp', $img_src);
-			$title_safe = htmlspecialchars($query->post_title, ENT_QUOTES);
-			?>
-			<picture>
-				<source srcset="<?= $img_webp ?>" type="image/webp">
-				<img src="<?= $img_src ?>" class="card-img-top rounded-0 w-100" alt="Ilustrasi: <?= $title_safe ?>"
-					width="800" height="400" fetchpriority="high" decoding="async">
-			</picture>
+		<?php if ($post_type == 'post' && image_source_set('media_library/posts/large/' . $query->post_image)) { ?>
+			<?= responsive_image_tag(
+				'media_library/posts/large/' . $query->post_image,
+				'Ilustrasi: ' . $query->post_title,
+				array(
+					'class' => 'card-img-top rounded-0 w-100',
+					'width' => 800,
+					'height' => 400,
+					'fetchpriority' => 'high',
+					'decoding' => 'async'
+				)
+			) ?>
 		<?php } ?>
 		<!--End Code baru Gambar Utama-->
 		<div class="card-body">
 			<h4 class="card-title"><?= $query->post_title ?></h4>
-			<!--Penambahan lazy, alt,async-->
+			<!-- Optimasi gambar isi editor: WebP terverifikasi + fallback asli -->
 			<div class="card-text">
-				<?php
-				$content = $query->post_content;
-				$title_safe = htmlspecialchars($query->post_title, ENT_QUOTES);
-				// 1. Inject loading="lazy" ke semua gambar (Optimasi Performance)
-				$content = str_replace('<img ', '<img loading="lazy" decoding="async" ', $content);
-				// 2. Inject ALT Text Otomatis jika Admin lupa mengisi (Optimasi Accessibility)
-				// Regex mencari tag <img> yang TIDAK punya atribut alt
-				$content = preg_replace('/(<img\s(?![^>]*\balt=)[^>]*?)(\/?>)/i', '$1 alt="Ilustrasi ' . $title_safe . '" $2', $content);
-				// 3. Handle jika alt="" (kosong), isi dengan judul berita
-				$content = str_replace('alt=""', 'alt="Ilustrasi ' . $title_safe . '"', $content);
-				echo $content;
-				?>
+				<?= content_image_markup($query->post_content, 'Ilustrasi '.$query->post_title) ?>
 			</div>
-			<!--End Penambahan lazy, alt,async-->
+			<!-- End optimasi gambar isi editor -->
 		</div>
 		<div class="card-footer">
 			<small class="text-muted float-right"><?= date('d/m/Y H:i', strtotime($query->created_at)) ?> - Oleh

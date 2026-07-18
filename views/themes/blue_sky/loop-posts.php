@@ -46,16 +46,18 @@
 					//str += '<img src="' + _BASE_URL + 'media_library/posts/medium/' + row.post_image + '" class="card-img rounded-0">';
 					//Penambahan alt, lazyload, dan async pada gambar
 					//<!--Code AJAX baru untuk format webp-->
-					var img = row.post_image;
-					var webp = img.replace(/\.(jpg|jpeg|png)$/i, '.webp');
-					str += '<picture>';
-					str += '<source srcset="' + _BASE_URL + 'media_library/posts/medium/' + webp + '" type="image/webp">';
+					var img = row.post_image_url || (_BASE_URL + 'media_library/posts/medium/' + row.post_image);
+					var webp = row.post_image_webp_url || '';
+					if (webp) {
+						str += '<picture>';
+						str += '<source srcset="' + webp + '" type="image/webp">';
+					}
 					str += '<img '
-						+ 'src="' + _BASE_URL + 'media_library/posts/medium/' + img + '" '
+						+ 'src="' + img + '" '
 						+ 'class="card-img rounded-0" '
 						+ 'alt="' + row.post_title.replace(/"/g, '&quot;') + '" '
 						+ 'loading="lazy" decoding="async">';
-					str += '</picture>';		
+					if (webp) str += '</picture>';
 					//<!--End Code AJAX baru untuk format webp-->
 					str += '</div>';
 					str += '<div class="col-md-7">';
@@ -91,15 +93,11 @@
 				<div class="col-md-5">
 					<!--Penambahan alt, lazyload, dan async pada gambar-->
 					<!--Code baru untuk format webp-->
-					<?php
-					$img = $row->post_image;
-					$webp = preg_replace('/\.(jpg|jpeg|png)$/i', '.webp', $img);
-					?>
-					<picture>
-						<source srcset="<?= base_url('media_library/posts/medium/' . $webp) ?>" type="image/webp">
-						<img src="<?= base_url('media_library/posts/medium/' . $img) ?>" class="card-img rounded-0"
-							alt="<?= htmlspecialchars($row->post_title, ENT_QUOTES) ?>" loading="lazy" decoding="async">
-					</picture>
+					<?= responsive_image_tag(
+						'media_library/posts/medium/'.$row->post_image,
+						$row->post_title,
+						array('class' => 'card-img rounded-0', 'loading' => 'lazy', 'decoding' => 'async')
+					) ?>
 					<!--End Code baru untuk format webp-->
 				</div>
 				<div class="col-md-7">

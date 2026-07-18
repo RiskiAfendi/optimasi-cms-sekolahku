@@ -4,15 +4,17 @@
 	<?php if (!in_array($this->uri->segment(1), ['sambutan-kepala-sekolah', 'sambutan-rektor', 'sambutan-ketua', 'sambutan-direktur'])) { ?>
 		<div class="card rounded-0 border border-secondary mb-3">
 			<!--Code baru untuk format webp-->
-			<?php
-			$img = __session('headmaster_photo');
-			$webp = preg_replace('/\.(jpg|jpeg|png)$/i', '.webp', $img);
-			?>
-			<picture>
-				<source srcset="<?= base_url('media_library/images/' . $webp) ?>" type="image/webp">
-				<img src="<?= base_url('media_library/images/' . $img) ?>" class="card-img-top rounded-0" width="300" height="300"
-					alt="Foto <?= htmlspecialchars(__session('headmaster'), ENT_QUOTES) ?>" loading="lazy" decoding="async">
-			</picture>
+			<?= responsive_image_tag(
+				'media_library/images/' . __session('headmaster_photo'),
+				'Foto ' . __session('headmaster'),
+				array(
+					'class' => 'card-img-top rounded-0',
+					'width' => 300,
+					'height' => 300,
+					'loading' => 'lazy',
+					'decoding' => 'async'
+				)
+			) ?>
 			<!--End Code baru untuk format webp-->
 			<div class="card-body">
 				<h5 class="card-title text-center text-uppercase"><?= __session('headmaster') ?></h5>
@@ -129,15 +131,11 @@
 		<?php foreach ($query->result() as $row) { ?>
 			<a href="<?= $row->link_url ?>" title="<?= htmlspecialchars($row->link_title, ENT_QUOTES) ?>">
 				<!--Code baru untuk format webp-->
-				<?php
-				$img = $row->link_image;
-				$webp = preg_replace('/\.(jpg|jpeg|png)$/i', '.webp', $img);
-				?>
-				<picture>
-					<source srcset="<?= base_url('media_library/banners/' . $webp) ?>" type="image/webp">
-					<img src="<?= base_url('media_library/banners/' . $img) ?>" class="img-fluid mb-2 w-100"
-						alt="<?= htmlspecialchars($row->link_title, ENT_QUOTES) ?>" loading="lazy" decoding="async">
-				</picture>
+				<?= responsive_image_tag(
+					'media_library/banners/' . $row->link_image,
+					$row->link_title,
+					array('class' => 'img-fluid mb-2 w-100', 'loading' => 'lazy', 'decoding' => 'async')
+				) ?>
 				<!--End Code baru untuk format webp-->
 			</a>
 		<?php } ?>

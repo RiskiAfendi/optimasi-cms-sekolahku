@@ -66,7 +66,7 @@
 					<label for="file" class="col-sm-3 control-label">Foto</label>
 					<div class="col-sm-9">
 						<input type="file" id="photo" name="photo">
-						<small class="form-text text-muted">Foto harus JPG dan ukuran file maksimal 1 Mb</small>
+						<small class="form-text text-muted">Format foto: WebP, JPG/JPEG, PNG, atau GIF; ukuran maksimal 1 MB</small>
 					</div>
 				</div>
 				<?php if (NULL !== __session('recaptcha_status') && __session('recaptcha_status') == 'enable') { ?>
